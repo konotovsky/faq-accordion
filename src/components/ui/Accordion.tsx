@@ -14,7 +14,7 @@ interface AccordionProps {
 }
 
 export default function Accordion({ items }: AccordionProps) {
-  const [isOpenId, setIsOpenId] = useState<number | null>(null);
+  const [isOpenId, setIsOpenId] = useState<number | null>(1);
 
   const handleOpen = (id: number) => {
     setIsOpenId((prev) => (prev === id ? null : id));
@@ -28,7 +28,10 @@ export default function Accordion({ items }: AccordionProps) {
           onClick={() => handleOpen(item.id)}
           className="group cursor-pointer text-purple-950"
         >
-          <div className="flex items-center justify-between">
+          <button
+            className="flex w-full cursor-pointer items-center justify-between gap-6 text-left"
+            aria-expanded={isOpenId === item.id}
+          >
             <h2
               className={clsx(
                 "font-work-sans text-base font-semibold transition-colors duration-200 md:text-[18px] md:leading-[21px]",
@@ -45,7 +48,7 @@ export default function Accordion({ items }: AccordionProps) {
               src={isOpenId === item.id ? iconMinus : iconPlus}
               alt="Open icon"
             />
-          </div>
+          </button>
           <p
             className={clsx(
               "font-work-sans overflow-hidden text-sm leading-[150%] text-purple-600 transition-all duration-300 md:text-base md:leading-6",
